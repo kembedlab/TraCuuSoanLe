@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="vi" data-json-source="danh_muc_bai_hat_phung_vu.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#361321">
+<meta name="description" content="Danh mục bài hát phụng vụ Công giáo Rôma – tra cứu theo năm A, B, C, mùa phụng vụ và lễ ngoại thường.">
+<title>Danh mục bài hát phụng vụ</title>
+<style>
+/* ============================================================
+   Nền tảng
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --wine: #5b1f32;
+  --wine-deep: #361321;
+  --gold: #c79b58;
+  --gold-pale: #f0ddba;
+  --ink: #2d241f;
+  --muted: #72665d;
+  --paper: #f4eee3;
+  --surface: #fffdf8;
+  --line: #e4d8c7;
+  --line-strong: #d7c5ae;
+  --display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --body: "Segoe UI", "Helvetica Neue", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --shadow-soft: 0 3px 10px rgba(62, 36, 23, .045);
+  --shadow-card: 0 14px 38px rgba(59, 33, 24, .10);
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(91, 61, 35, .045) .65px, transparent .75px);
+  background-size: 15px 15px;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .48; }
+[hidden] { display: none !important; }
+::selection { background: #e9d2a6; color: #2d1c15; }
+
+/* Màu nhận diện từng mùa/nhóm do JavaScript đọc từ cau_hinh_hien_thi.mau và gắn vào các biến --accent-* khi dựng giao diện. */
+
+/* ============================================================
+   Liên kết bỏ qua và tiện ích
+   ============================================================ */
+.skip-link {
+  position: fixed; left: 14px; top: -70px; z-index: 200;
+  padding: 10px 16px; border-radius: 10px;
+  background: #fff8eb; color: var(--wine-deep); font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: top .18s ease;
+}
+.skip-link:focus { top: 14px; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 3px solid #d1a24e; outline-offset: 3px; }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: #fff8eb;
+  background:
+    radial-gradient(760px 430px at 86% 16%, rgba(226, 181, 104, .20), transparent 68%),
+    radial-gradient(560px 380px at 6% 108%, rgba(146, 65, 91, .30), transparent 70%),
+    linear-gradient(118deg, #2a0d19 0%, #411626 43%, #5d2136 100%);
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: -88px; top: -150px; width: 510px; height: 510px; border-radius: 50%;
+  border: 1px solid rgba(236, 196, 129, .12);
+  box-shadow: 0 0 0 44px rgba(236, 196, 129, .035), 0 0 0 45px rgba(236, 196, 129, .11),
+              0 0 0 92px rgba(236, 196, 129, .04), 0 0 0 93px rgba(236, 196, 129, .075);
+}
+.hero::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(238, 197, 127, .75), transparent);
+}
+.hero-medallion {
+  position: absolute; right: clamp(70px, 9vw, 160px); top: 50%; width: 238px; height: 238px;
+  transform: translateY(-50%); border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(238, 203, 149, .30);
+  box-shadow: inset 0 0 0 1px rgba(238, 203, 149, .06);
+  opacity: .9;
+}
+.hero-medallion::before {
+  content: ""; position: absolute; inset: 23px; border-radius: 50%;
+  border: 1px solid rgba(238, 203, 149, .16);
+}
+.hero-cross { position: absolute; left: 50%; top: 50%; width: 2px; height: 106px; transform: translate(-50%, -50%); background: linear-gradient(180deg, rgba(247, 216, 157, .2), #e7bd7a 24%, #f5dca9 58%, rgba(247, 216, 157, .2)); }
+.hero-cross::before { content: ""; position: absolute; left: 50%; top: 36px; width: 70px; height: 2px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(247, 216, 157, .2), #e7bd7a 26%, #f5dca9 60%, rgba(247, 216, 157, .2)); }
+.hero-inner {
+  position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
+  padding: 62px 28px 48px;
+}
+.hero-copy { max-width: 820px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 13px; margin: 0 0 20px;
+  color: #e8c588; font-size: .73rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+}
+.hero-eyebrow::before { content: "✠"; font-family: Georgia, serif; font-size: .9rem; letter-spacing: 0; color: #d4a65e; }
+.hero h1 {
+  max-width: 880px; margin: 0; color: #fff6e6;
+  font-family: var(--display); font-size: clamp(2.65rem, 5.8vw, 5.15rem);
+  font-weight: 600; letter-spacing: -.035em; line-height: .99; text-wrap: balance;
+}
+.hero h1 em { color: #ecbd78; font-weight: 500; font-style: italic; white-space: nowrap; }
+.hero-lede {
+  max-width: 680px; margin: 25px 0 0; color: rgba(255, 247, 234, .77);
+  font-size: clamp(.98rem, 1.4vw, 1.1rem); line-height: 1.72;
+}
+.hero-stats {
+  display: flex; flex-wrap: wrap; row-gap: 17px; max-width: 690px;
+  margin: 34px 0 0; padding: 23px 0 0; border-top: 1px solid rgba(245, 218, 169, .21);
+}
+.hero-stats > div { display: flex; flex-direction: column-reverse; padding: 0 32px; border-left: 1px solid rgba(245, 218, 169, .17); }
+.hero-stats > div:first-child { padding-left: 0; border-left: 0; }
+.hero-stats dd { margin: 0; color: #f4d59c; font-family: var(--display); font-size: 2.05rem; font-weight: 600; letter-spacing: -.025em; line-height: 1; }
+.hero-stats dt { margin-top: 6px; color: rgba(255, 246, 230, .58); font-size: .68rem; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; }
+
+/* ============================================================
+   Bộ lọc
+   ============================================================ */
+.filter-shell {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(252, 248, 240, .95);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 26px rgba(63, 35, 23, .055);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+.filter-inner { max-width: 1200px; margin: 0 auto; padding: 15px 28px 14px; }
+.filter-top { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.primary-group { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 auto; }
+.filter-caption { flex: none; color: #8c7a69; font-size: .64rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; }
+.primary-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-width: 0; }
+.scope-tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 39px;
+  padding: 5px 11px 5px 6px; border: 1px solid transparent; border-radius: 999px;
+  background: #f0e8db; color: #4c3e34; font-size: .82rem; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.scope-tab:hover { background: #e9dfd0; transform: translateY(-1px); }
+.scope-tab[data-scope="all"] { padding-left: 14px; }
+.scope-abbr { display: inline-grid; place-items: center; width: 27px; height: 27px; flex: none; border-radius: 50%; border: 1px solid #e4d6c1; background: #fffaf1; color: var(--wine); font-family: var(--display); font-size: .9rem; font-weight: 700; line-height: 1; }
+.scope-tab[data-scope="ngoai"] .scope-abbr { font-size: .82rem; color: #9b5b26; }
+.scope-count { border-radius: 999px; padding: 1px 7px; background: rgba(90, 53, 38, .07); color: #807062; font-size: .66rem; font-weight: 800; }
+.scope-tab.is-active { background: linear-gradient(135deg, #582135, #351220); border-color: #32101d; color: #fff8e9; box-shadow: 0 5px 14px rgba(71, 22, 39, .23); }
+.scope-tab.is-active:hover { background: linear-gradient(135deg, #5f2439, #3a1423); }
+.scope-tab.is-active .scope-abbr { background: #e8c487; border-color: #e8c487; color: #3d1725; }
+.scope-tab.is-active[data-scope="ngoai"] .scope-abbr { color: #6d3419; }
+.scope-tab.is-active .scope-count { background: rgba(255, 248, 235, .15); color: #ffe3b5; }
+
+.search-box {
+  position: relative; display: flex; align-items: center; flex: 0 1 316px; width: 316px; min-width: 218px;
+  padding: 0 11px 0 13px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: #fffdf8; color: #7e6e60; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.search-box:focus-within { border-color: #ac8148; background: #fffefb; box-shadow: 0 0 0 4px rgba(186, 142, 73, .15); }
+.search-icon { width: 17px; height: 17px; flex: none; opacity: .75; }
+#searchInput { width: 100%; min-width: 0; padding: 10px 7px 10px 8px; border: 0; outline: 0; background: transparent; color: #382d26; font-size: .86rem; }
+#searchInput::-webkit-search-cancel-button, #searchInput::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+#searchInput::placeholder { color: #948577; opacity: 1; }
+.clear-search { flex: none; display: grid; place-items: center; width: 25px; height: 25px; padding: 0; border: 0; border-radius: 50%; background: #eee4d4; color: #655447; font-size: 1.05rem; line-height: 1; }
+.clear-search:hover { background: #e4d4be; color: #3d2b20; }
+
+.filter-bottom { margin-top: 11px; padding-top: 11px; border-top: 1px dashed #e2d4c0; }
+.secondary-group { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.secondary-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 3px 10px 3px 9px;
+  border: 1px solid transparent; border-radius: 999px; background: transparent; color: #66584c;
+  font-size: .78rem; font-weight: 650; line-height: 1.25; transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.filter-chip:hover { background: #f2e9db; color: #3e3027; }
+.filter-chip.is-active { border-color: var(--accent-line, #dac6a9); background: var(--accent-soft, #fffdf8); color: var(--accent-strong, #4f3020); box-shadow: 0 2px 7px rgba(69, 41, 23, .08); }
+.chip-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent, #a08b77); box-shadow: 0 0 0 2px rgba(255, 253, 246, .68); }
+.chip-dot.chip-all { background: conic-gradient(#7655a3 0 72deg, #b07a25 72deg 144deg, #914a76 144deg 216deg, #3f8268 216deg 288deg, #3d8196 288deg 360deg); }
+.chip-count { border-radius: 999px; padding: 0 6px; background: rgba(83, 53, 34, .065); color: #847365; font-size: .65rem; font-weight: 800; }
+.filter-chip.is-active .chip-count { background: rgba(255, 255, 255, .68); color: var(--accent-strong, #4f3020); }
+
+/* ============================================================
+   Thanh kết quả và nút thao tác
+   ============================================================ */
+.page { max-width: 1160px; margin: 0 auto; padding: 27px 28px 76px; }
+.page:focus { outline: 0; }
+.result-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 22px; }
+.result-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; margin: 0; color: #685a50; font-size: .88rem; }
+.result-summary strong { color: #362821; font-weight: 800; }
+.summary-sep { width: 4px; height: 4px; flex: none; border-radius: 50%; background: #b09a85; }
+.summary-scope { color: #8a7665; font-weight: 650; }
+.view-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 6px 13px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: #fffaf2; color: #544135;
+  font-size: .76rem; font-weight: 750; line-height: 1.25; white-space: nowrap; transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.btn:hover { background: #fffdf8; border-color: #cbb794; box-shadow: 0 3px 8px rgba(71, 43, 25, .07); }
+.btn-primary { border-color: #4b1b2c; background: #4b1b2c; color: #fff7e9; }
+.btn-primary:hover { border-color: #35111f; background: #3a1423; color: #fffdf5; }
+.btn-glyph { font-size: 1rem; line-height: .7; font-weight: 500; margin-top: -1px; }
+.empty-reset { margin-top: 8px; }
+
+/* ============================================================
+   Phạm vi và tiêu đề nhóm
+   ============================================================ */
+.scope-banner {
+  position: relative; display: flex; align-items: center; gap: 24px; overflow: hidden;
+  margin: 0 0 37px; padding: 23px 28px; border: 1px solid #e5d3b8; border-radius: 22px;
+  background: linear-gradient(120deg, #fffcf5 0%, #f7edda 100%);
+  box-shadow: 0 8px 24px rgba(76, 47, 27, .055);
+}
+.scope-banner::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: linear-gradient(180deg, #d5a652, #9e6333);
+}
+.scope-letter { flex: none; display: grid; place-items: center; min-width: 88px; padding: 0 5px; font-family: var(--display); font-size: clamp(4.6rem, 8vw, 6.8rem); font-weight: 700; line-height: .8; color: #5a2034; letter-spacing: -.045em; }
+.scope-copy { min-width: 0; }
+.scope-kicker { display: block; margin-bottom: 4px; color: #9a6d3c; font-size: .64rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.scope-copy h2 { margin: 0; color: #3c241f; font-family: var(--display); font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.scope-copy p { max-width: 530px; margin: 7px 0 0; color: #776657; font-size: .88rem; line-height: 1.55; }
+.scope-facts { display: flex; gap: 28px; margin-left: auto; padding-left: 28px; border-left: 1px solid #e4d3ba; }
+.scope-fact { display: flex; flex-direction: column; white-space: nowrap; }
+.scope-fact strong { font-family: var(--display); font-size: 1.72rem; font-weight: 600; color: #5d2a3b; line-height: 1; }
+.scope-fact span { margin-top: 5px; color: #998370; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.scope-banner[data-kind="extra"] { border-color: #6e3145; background: radial-gradient(500px 220px at 93% 0%, rgba(225, 177, 99, .17), transparent 72%), linear-gradient(120deg, #391321 0%, #5b2236 100%); box-shadow: 0 12px 28px rgba(47, 16, 28, .18); }
+.scope-banner[data-kind="extra"]::before { background: linear-gradient(180deg, #e3bb77, #a66e3d); }
+.scope-banner[data-kind="extra"] .scope-letter { color: #e9bf7e; font-size: clamp(3.6rem, 6vw, 4.9rem); }
+.scope-banner[data-kind="extra"] .scope-kicker { color: #d9ac73; }
+.scope-banner[data-kind="extra"] .scope-copy h2 { color: #fff6e5; }
+.scope-banner[data-kind="extra"] .scope-copy p { color: rgba(255, 243, 225, .71); }
+.scope-banner[data-kind="extra"] .scope-facts { border-left-color: rgba(245, 215, 163, .2); }
+.scope-banner[data-kind="extra"] .scope-fact strong { color: #edc486; }
+.scope-banner[data-kind="extra"] .scope-fact span { color: rgba(255, 241, 214, .58); }
+
+.result-group { margin: 0 0 41px; }
+.result-group:last-child { margin-bottom: 0; }
+.group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px solid var(--line); position: relative; }
+.group-head::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 68px; height: 2px; border-radius: 2px; background: var(--accent); }
+.group-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.group-code { display: inline-grid; place-items: center; min-width: 42px; height: 29px; padding: 0 9px; border-radius: 8px; background: var(--accent-strong); color: #fffdf6; font-size: .65rem; font-weight: 800; letter-spacing: .09em; line-height: 1; }
+.group-title { margin: 0; color: #34261f; font-family: var(--display); font-size: clamp(1.5rem, 2.7vw, 1.95rem); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; }
+.group-desc { flex: 1 1 300px; margin: 0; color: #7f7063; font-size: .82rem; line-height: 1.5; }
+.group-count { flex: none; margin-left: auto; padding: 2px 10px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-size: .69rem; font-weight: 800; white-space: nowrap; }
+
+/* ============================================================
+   Thẻ lễ có thể thu gọn/mở rộng
+   ============================================================ */
+.card-list { display: grid; gap: 12px; }
+.liturgy-card {
+  position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 16px;
+  background: var(--surface); box-shadow: var(--shadow-soft);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.liturgy-card::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--accent-strong)); opacity: .88; }
+.liturgy-card:hover { border-color: var(--accent-line); box-shadow: 0 8px 25px rgba(63, 37, 24, .075); }
+.liturgy-card[open] { border-color: var(--accent-line); box-shadow: var(--shadow-card); background: #fffdfa; }
+.card-summary { display: flex; align-items: center; gap: 16px; padding: 17px 19px 17px 21px; list-style: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.card-summary::-webkit-details-marker { display: none; }
+.card-summary:hover .card-title { color: var(--accent-strong); }
+.card-ordinal {
+  flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center;
+  border: 1px solid var(--accent-line); border-radius: 13px; background: var(--accent-soft); color: var(--accent-strong);
+  font-family: var(--display); font-size: 1.13rem; font-weight: 700; letter-spacing: -.02em; line-height: 1;
+}
+.card-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.card-kicker { margin-bottom: 2px; color: var(--accent-strong); font-size: .61rem; font-weight: 800; letter-spacing: .125em; line-height: 1.45; text-transform: uppercase; }
+.card-title { margin: 0; color: #2e221c; font-family: var(--display); font-size: clamp(1.08rem, 1.9vw, 1.33rem); font-weight: 700; line-height: 1.3; letter-spacing: -.012em; transition: color .15s ease; overflow-wrap: anywhere; }
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; }
+.meta-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: #f5eee2; color: #6d5e52; font-size: .67rem; font-weight: 650; line-height: 1.55; white-space: nowrap; }
+.meta-chip.occ-count { background: var(--accent-soft); color: var(--accent-strong); font-weight: 750; }
+.meta-chip.warn { background: #fff0d3; color: #805515; }
+.card-chevron { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f5ede0; color: #746356; transition: transform .24s ease, background .18s ease, color .18s ease; }
+.liturgy-card[open] .card-chevron { transform: rotate(180deg); background: var(--accent-soft); color: var(--accent-strong); }
+.card-body { padding: 1px 21px 23px 21px; animation: cardReveal .23s ease both; }
+@keyframes cardReveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============================================================
+   Các lần cử hành
+   ============================================================ */
+.occ-picker-label { display: flex; align-items: center; gap: 8px; margin: 3px 0 9px; color: #8b7a6b; font-size: .62rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.occ-picker-label::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, #e6daca, transparent); }
+.occ-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.occ-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 31px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 9px; background: #faf5ec; color: #5e4f43; font-size: .75rem; font-weight: 750; line-height: 1.25; white-space: nowrap; transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease; }
+.occ-tab:hover { border-color: var(--accent-line); background: #fffbf4; transform: translateY(-1px); }
+.occ-tab.is-active { border-color: var(--accent-strong); background: var(--accent-strong); color: #fffdf6; box-shadow: 0 3px 10px rgba(60, 36, 26, .15); }
+.occ-source-mark { padding: 0 4px; border-radius: 4px; background: rgba(97, 65, 44, .09); color: #806b59; font-size: .54rem; font-weight: 800; letter-spacing: .055em; }
+.occ-tab.is-active .occ-source-mark { background: rgba(255, 248, 231, .18); color: #fff1d3; }
+.occ-panel[hidden] { display: none; }
+.occ-header { margin-bottom: 13px; padding: 15px 17px 13px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(120deg, #faf4e9, #fffaf2); }
+.occ-header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.occ-date-kicker { display: block; margin-bottom: 2px; color: #8d7867; font-family: var(--body); font-size: .6rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.occ-date { margin: 0; color: #30221b; font-family: var(--display); font-size: clamp(1.12rem, 2vw, 1.31rem); font-weight: 700; line-height: 1.3; }
+.occ-badges { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: .63rem; font-weight: 750; line-height: 1.55; white-space: nowrap; }
+.badge-source { border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent-strong); }
+.badge-hybrid { border: 1px solid #ead0a2; background: #fff3d9; color: #805714; }
+.source-title { margin: 7px 0 0; color: #7a695b; font-size: .77rem; font-style: italic; line-height: 1.5; overflow-wrap: anywhere; }
+.source-title span { margin-right: 4px; color: #9a8876; font-size: .62rem; font-style: normal; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.occ-provenance { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed #e0d2bf; color: #887668; font-size: .68rem; line-height: 1.65; }
+.occ-provenance span { min-width: 0; overflow-wrap: anywhere; }
+.prov-label { margin-right: 4px; color: #9a8877; font-size: .58rem; font-weight: 800; letter-spacing: .085em; text-transform: uppercase; }
+.occ-provenance code { padding: 1px 4px; border-radius: 4px; background: rgba(126, 91, 61, .075); color: #67513f; font-family: var(--mono); font-size: .66rem; }
+
+/* Ghi chú, cảnh báo */
+.notice { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 11px; padding: 10px 12px; border: 1px solid transparent; border-radius: 11px; font-size: .81rem; line-height: 1.55; }
+.notice-icon { flex: none; display: grid; place-items: center; width: 21px; height: 21px; margin-top: 1px; border-radius: 50%; font-size: .72rem; font-weight: 850; line-height: 1; }
+.notice-title { display: block; margin-bottom: 2px; font-size: .66rem; font-weight: 800; letter-spacing: .085em; text-transform: uppercase; }
+.notice p { margin: 0; }
+.notice ul { margin: 0; padding: 0; list-style: none; }
+.notice li + li { margin-top: 3px; }
+.notice-warning { border-color: #efd7a3; background: #fff4de; color: #694812; }
+.notice-warning .notice-icon { background: #d9a33f; color: #432a00; }
+.notice-warning .notice-title { color: #936218; }
+.notice-info { border-color: #cfe0d6; background: #eef5f1; color: #365a49; }
+.notice-info .notice-icon { background: #4d816b; color: #fff; }
+.notice-info .notice-title { color: #4b7863; }
+
+/* ============================================================
+   Các phần của lễ và danh sách bài hát
+   ============================================================ */
+.parts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.song-part { min-width: 0; padding: 13px 15px 14px; border: 1px solid #ece0cf; border-radius: 12px; background: #fbf7ef; }
+.song-part.is-extra { border-color: #e8d2ac; border-left: 3px solid #c08b42; background: linear-gradient(140deg, #fcf3e4, #fffaf1); }
+.part-head { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 7px; }
+.part-badge { display: inline-grid; place-items: center; min-width: 29px; height: 25px; padding: 0 6px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-strong); font-size: .56rem; font-weight: 850; letter-spacing: .025em; line-height: 1; }
+.is-extra .part-badge { background: #f9ecd3; color: #7e551a; }
+.part-name { margin: 0; color: #544338; font-size: .69rem; font-weight: 800; letter-spacing: .085em; line-height: 1.35; text-transform: uppercase; }
+.part-extra { margin-left: auto; padding: 1px 6px; border: 1px solid #ebd5a8; border-radius: 999px; background: #fff7e5; color: #926b2d; font-size: .53rem; font-weight: 800; letter-spacing: .07em; line-height: 1.6; text-transform: uppercase; white-space: nowrap; }
+.song-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.song-list li { position: relative; padding-left: 13px; color: #31261f; font-size: .9rem; font-weight: 500; line-height: 1.52; overflow-wrap: anywhere; }
+.song-list li::before { content: ""; position: absolute; left: 1px; top: .67em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.song-list li.is-alternative { color: #78695d; font-style: italic; }
+.song-list li.is-alternative::before { background: transparent; box-shadow: inset 0 0 0 1px #9b8876; }
+.is-extra .song-list li::before { background: #b58036; }
+.is-extra .song-list li.is-alternative::before { background: transparent; box-shadow: inset 0 0 0 1px #a47e4f; }
+.part-empty { margin: 1px 0 0; color: #9b8b7c; font-size: .78rem; font-style: italic; }
+.part-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 9px; padding-top: 7px; border-top: 1px dashed #e5d8c4; }
+.notes-caption { margin-right: 2px; color: #a18f7f; font-size: .55rem; font-weight: 800; letter-spacing: .075em; text-transform: uppercase; }
+.note-tag { padding: 1px 6px; border-radius: 5px; background: #f1e7d7; color: #817060; font-size: .65rem; line-height: 1.55; overflow-wrap: anywhere; }
+
+/* ============================================================
+   Trạng thái rỗng và chân trang
+   ============================================================ */
+.empty-state { margin: 8px 0 0; padding: 60px 24px 64px; border: 1px dashed #d9c6a9; border-radius: 22px; background: rgba(255, 251, 243, .62); text-align: center; }
+.empty-mark { display: inline-grid; place-items: center; width: 58px; height: 58px; margin-bottom: 15px; border: 1px solid #e1caa2; border-radius: 50%; background: #fffaf0; color: #9b6a2d; font-family: var(--display); font-size: 1.65rem; }
+.empty-state h2 { margin: 0 0 6px; color: #3e2c23; font-family: var(--display); font-size: 1.6rem; font-weight: 600; }
+.empty-state p { max-width: 470px; margin: 0 auto 5px; color: #7e6d5e; font-size: .88rem; }
+.loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 230px; gap: 15px; color: #7d6b5c; font-size: .88rem; }
+.loading-state p { margin: 0; }
+.loading-spinner { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #e2d1b6; border-top-color: #7a304b; animation: litSpin .8s linear infinite; }
+@keyframes litSpin { to { transform: rotate(360deg); } }
+.error-state { border-style: solid; border-color: #e7d4b3; background: linear-gradient(145deg, #fffdf8, #fbf2e3); text-align: center; }
+.error-state .empty-mark { color: #8e5e20; background: #fff5df; border-color: #e7c992; }
+.error-detail { max-width: 710px !important; margin: 0 auto !important; color: #675547 !important; white-space: pre-line; font-size: .86rem !important; line-height: 1.7; }
+.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 21px; }
+.error-actions .btn { min-height: 38px; padding: 8px 16px; font-size: .79rem; }
+.file-button { cursor: pointer; }
+.file-button:focus-within { outline: 3px solid #d1a24e; outline-offset: 3px; }
+.local-help { max-width: 690px; margin: 24px auto 0; padding: 0 17px; border: 1px solid #e3d2b8; border-radius: 12px; background: #fffaf0; color: #604d3d; text-align: left; font-size: .82rem; line-height: 1.65; }
+.local-help summary { padding: 11px 0; color: #573a2c; font-weight: 750; cursor: pointer; }
+.local-help[open] summary { border-bottom: 1px dashed #e7d5b9; }
+.local-help p { max-width: none; margin: 11px 0; font-size: .82rem; color: #655243; }
+.local-help pre { margin: 8px 0 13px; padding: 10px 13px; border-radius: 8px; background: #2c1721; color: #ffe5b5; overflow-x: auto; font: .77rem/1.7 var(--mono); }
+.local-help code { padding: 1px 4px; border-radius: 4px; background: #f1e5d1; color: #674732; font-family: var(--mono); font-size: .76rem; }
+.local-help pre code { padding: 0; background: transparent; color: inherit; }
+.site-footer { padding: 27px 28px 32px; background: #2b101b; color: rgba(255, 245, 230, .63); }
+.site-footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; max-width: 1104px; margin: 0 auto; }
+.footer-brand { display: inline-flex; align-items: center; gap: 9px; color: #e7bf83; font-family: var(--display); font-size: 1.02rem; font-weight: 600; letter-spacing: .01em; }
+.footer-brand::before { content: "✠"; font-family: Georgia, serif; font-size: .82rem; color: #c7985c; }
+.site-footer p { margin: 0; font-size: .72rem; line-height: 1.65; }
+.footer-meta { color: rgba(255, 240, 217, .45); font-size: .66rem !important; letter-spacing: .025em; }
+noscript { display: block; margin: 24px auto; max-width: 760px; padding: 18px 20px; border: 1px solid #efd7a3; border-radius: 12px; background: #fff4de; color: #694812; font-family: var(--body); }
+
+/* ============================================================
+   Màn hình nhỏ
+   ============================================================ */
+@media (max-width: 980px) {
+  .hero-medallion { right: -78px; opacity: .43; }
+  .filter-top { flex-wrap: wrap; gap: 12px; }
+  .primary-group { flex: 1 1 100%; align-items: flex-start; }
+  .search-box { flex: 1 1 100%; width: 100%; max-width: none; }
+  .filter-caption { padding-top: 8px; }
+  .scope-facts { gap: 22px; padding-left: 22px; }
+}
+@media (max-width: 820px) {
+  .filter-shell { position: static; }
+  .filter-inner { padding: 13px 16px; }
+  .hero-inner { padding: 48px 20px 37px; }
+  .hero-stats > div { padding: 0 23px; }
+  .hero-medallion { display: none; }
+  .page { padding: 21px 16px 58px; }
+  .scope-banner { flex-wrap: wrap; gap: 12px 17px; padding: 19px 19px 18px 22px; border-radius: 18px; margin-bottom: 29px; }
+  .scope-letter { min-width: 61px; font-size: 4.4rem; }
+  .scope-facts { flex: 1 1 100%; margin-left: 0; padding: 11px 0 0 0; border-top: 1px solid #e5d4bb; border-left: 0; }
+  .scope-banner[data-kind="extra"] .scope-facts { border-top-color: rgba(245, 215, 163, .2); }
+  .parts-grid { grid-template-columns: minmax(0, 1fr); }
+  .result-bar { margin-bottom: 19px; }
+}
+@media (max-width: 700px) {
+  .hero h1 em { white-space: normal; }
+}
+@media (max-width: 590px) {
+  .hero-eyebrow { gap: 8px; font-size: .63rem; letter-spacing: .145em; margin-bottom: 16px; }
+  .hero-lede { font-size: .95rem; margin-top: 19px; }
+  .hero-stats { margin-top: 25px; padding-top: 18px; gap: 15px 0; }
+  .hero-stats > div { flex: 1 1 29%; padding: 0 13px; }
+  .hero-stats > div:first-child { padding-left: 0; }
+  .hero-stats dd { font-size: 1.72rem; }
+  .hero-stats dt { font-size: .59rem; letter-spacing: .08em; }
+  .filter-caption { display: none; }
+  .primary-group, .secondary-group { gap: 7px; }
+  .scope-tab { gap: 5px; min-height: 36px; padding-right: 9px; font-size: .77rem; }
+  .scope-abbr { width: 24px; height: 24px; font-size: .82rem; }
+  .filter-bottom { margin-top: 9px; padding-top: 9px; }
+  .filter-chip { font-size: .73rem; min-height: 28px; padding: 3px 8px; }
+  .result-summary { font-size: .82rem; }
+  .view-actions { width: 100%; }
+  .view-actions .btn { flex: 1; }
+  .scope-banner { gap: 10px 13px; padding: 16px 15px 15px 19px; }
+  .scope-letter { min-width: 48px; font-size: 3.65rem; }
+  .scope-kicker { font-size: .58rem; }
+  .scope-copy p { font-size: .81rem; }
+  .scope-facts { gap: 27px; padding-top: 9px; }
+  .scope-fact strong { font-size: 1.45rem; }
+  .group-head { gap: 4px 9px; margin-bottom: 12px; padding-bottom: 10px; }
+  .group-code { min-width: 36px; height: 26px; font-size: .58rem; }
+  .group-title { font-size: 1.5rem; }
+  .group-desc { flex-basis: 100%; font-size: .78rem; }
+  .card-list { gap: 10px; }
+  .card-summary { gap: 11px; padding: 14px 13px 14px 17px; }
+  .card-ordinal { flex-basis: 40px; width: 40px; height: 40px; border-radius: 11px; font-size: 1rem; }
+  .card-kicker { font-size: .55rem; letter-spacing: .09em; }
+  .card-title { font-size: 1.05rem; }
+  .card-meta { margin-top: 6px; gap: 5px; }
+  .meta-chip { font-size: .6rem; padding: 1px 7px; }
+  .card-chevron { width: 30px; height: 30px; }
+  .card-body { padding: 0 12px 15px 12px; }
+  .occ-header { padding: 12px 13px 11px; }
+  .occ-tab { font-size: .7rem; }
+  .part-head { gap: 6px; }
+  .site-footer { padding: 23px 18px 27px; }
+  .site-footer-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .hero { background: #fff !important; color: #000 !important; }
+  .hero-medallion, .hero::before, .filter-shell, .view-actions, .skip-link, .loading-state, .error-state { display: none !important; }
+  .hero h1, .hero-lede, .hero-eyebrow, .hero-stats dd, .hero-stats dt { color: #000 !important; }
+  .page { max-width: none; padding: 0; }
+  .liturgy-card { break-inside: avoid; box-shadow: none; }
+  .site-footer { background: #fff; color: #333; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#ket-qua">Bỏ qua bộ lọc, đến danh sách lễ</a>
+
+<header class="hero">
+  <div class="hero-medallion" aria-hidden="true"><span class="hero-cross"></span></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Kho tàng thánh nhạc · Phụng vụ Công giáo Rôma</p>
+      <h1>Danh mục <em>bài hát</em> phụng vụ</h1>
+      <p class="hero-lede">Tra cứu bài hát theo năm phụng vụ và từng mùa — từ Nhập lễ, Đáp ca, Alleluia đến Dâng lễ, Hiệp lễ và Kết lễ, cùng những nghi thức riêng của mỗi cử hành.</p>
+      <dl class="hero-stats" aria-label="Số liệu danh mục">
+        <div><dt>Mục lễ</dt><dd id="statCanonical">—</dd></div>
+        <div><dt>Lần cử hành</dt><dd id="statOccurrences">—</dd></div>
+        <div><dt>Mùa &amp; nhóm lễ</dt><dd id="statGroups">—</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<div class="filter-shell" id="bo-loc" hidden>
+  <div class="filter-inner">
+    <div class="filter-top">
+      <div class="primary-group">
+        <span class="filter-caption">Phạm vi</span>
+        <div class="primary-tabs" id="primaryTabs" role="group" aria-label="Chọn năm phụng vụ hoặc lễ ngoại thường"></div>
+      </div>
+      <label class="search-box">
+        <span class="sr-only">Tìm kiếm trong danh mục</span>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4.6 4.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Tìm tên lễ, bài hát, người sáng tác…" autocomplete="off" spellcheck="false" aria-controls="results">
+        <button class="clear-search" id="clearSearch" type="button" aria-label="Xóa từ khóa tìm kiếm" title="Xóa từ khóa" hidden>×</button>
+      </label>
+    </div>
+    <div class="filter-bottom" id="secondaryRow">
+      <div class="secondary-group">
+        <span class="filter-caption" id="secondaryCaption">Mùa trong năm</span>
+        <div class="secondary-tabs" id="secondaryTabs" role="group" aria-label="Lọc theo mùa hoặc nhóm lễ"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="page" id="ket-qua" tabindex="-1">
+  <div class="result-bar" id="resultBar" hidden>
+    <p class="result-summary" id="resultSummary" aria-live="polite"></p>
+    <div class="view-actions" aria-label="Thao tác hiển thị thẻ lễ">
+      <button class="btn" id="collapseAll" type="button"><span class="btn-glyph" aria-hidden="true">−</span>Thu gọn tất cả</button>
+      <button class="btn btn-primary" id="expandAll" type="button"><span class="btn-glyph" aria-hidden="true">+</span>Mở tất cả</button>
+    </div>
+  </div>
+  <div id="results" aria-label="Danh sách các lễ" hidden></div>
+  <div class="loading-state" id="loadingState" role="status" aria-live="polite">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <p id="loadingText">Đang tải danh mục…</p>
+  </div>
+  <section class="empty-state error-state" id="dataError" role="alert" hidden>
+    <div class="empty-mark" aria-hidden="true">!</div>
+    <h2 id="errorTitle">Không thể hiển thị danh mục</h2>
+    <p class="error-detail" id="errorText"></p>
+    <div class="error-actions">
+      <label class="btn btn-primary file-button">Chọn tệp JSON…<input class="sr-only" id="jsonFileInput" type="file" accept=".json,application/json"></label>
+      <button class="btn" id="retryLoad" type="button">Thử tải lại</button>
+    </div>
+    <details class="local-help" id="serverHelp" hidden>
+      <summary>Hướng dẫn mở bằng máy chủ cục bộ</summary>
+      <p>Trình duyệt bảo vệ tệp cục bộ nên không cho trang <code>file://</code> tự đọc JSON bên cạnh. Chọn tệp JSON ở trên là cách nhanh nhất; nếu muốn trang tự nạp lại mỗi khi sửa JSON, hãy mở thư mục này bằng một máy chủ tĩnh.</p>
+      <p>Ví dụ, tại thư mục chứa HTML và JSON, chạy lệnh:</p>
+      <pre><code>python -m http.server 8000</code></pre>
+      <p>Rồi mở <code>http://localhost:8000/danh_muc_bai_hat_phung_vu.html</code> trong trình duyệt.</p>
+    </details>
+  </section>
+  <div class="empty-state" id="emptyState" hidden>
+    <div class="empty-mark" aria-hidden="true">∅</div>
+    <h2>Không tìm thấy lễ phù hợp</h2>
+    <p>Thử một từ khóa ngắn hơn, bỏ dấu tiếng Việt hoặc đổi phạm vi đang chọn.</p>
+    <button class="btn btn-primary empty-reset" id="emptyReset" type="button">Xóa từ khóa và xem lại</button>
+  </div>
+  <noscript><p>Trình duyệt đang tắt JavaScript. Vui lòng bật JavaScript để tải tệp JSON và hiển thị danh mục bài hát.</p></noscript>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span class="footer-brand">Sổ bài hát phụng vụ</span>
+    <p id="footerSource">HTML chỉ hiển thị dữ liệu được tải động từ tệp JSON.</p>
+    <p class="footer-meta"><span id="footerVersion">Phiên bản dữ liệu —</span> · <span id="footerUpdated">Cập nhật —</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==================================================================
+     CẤU HÌNH TẢI DỮ LIỆU
+     - HTML chỉ là lớp hiển thị; không chứa dữ liệu bài hát.
+     - Nguồn mặc định là tệp JSON cùng thư mục, có thể đổi qua thuộc tính
+       data-json-source trên thẻ <html>.
+     ================================================================== */
+  var DEFAULT_SOURCE = "danh_muc_bai_hat_phung_vu.json";
+  var SEASON_CODES = ["MV", "GS", "MC", "PS", "TN"];
+  var ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+  var HEX_COLOR = /^#[0-9A-Fa-f]{6}$/;
+  var SOURCE_LABELS = { file_le_rieng: "File lễ riêng", lich_tong_hop: "Lịch tổng hợp" };
+  var WEEKDAYS = ["Chúa Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+
+  var DATA = null;
+  var META = {};
+  var UI = {};
+  var PART_LABELS = {};
+  var STANDARD_PARTS = {};
+  var PART_MONO = {};
+  var SEASONS = [];
+  var SEASON_BY_CODE = {};
+  var EXTRA_GROUP_ORDER = [];
+  var CYCLE_INFO = {};
+  var ALL_CARDS = [];
+  var CARDS_BY_CYCLE = { A: [], B: [], C: [] };
+  var CARDS_EXTRA_BY_GROUP = {};
+  var CARDS_EXTRA = [];
+  var currentUrl = "";
+  var currentSourceName = DEFAULT_SOURCE;
+
+  var state = { scope: "A", season: "all", group: "all", query: "" };
+  var $ = function (id) { return document.getElementById(id); };
+  var filterShell = $("bo-loc");
+  var primaryTabs = $("primaryTabs");
+  var secondaryRow = $("secondaryRow");
+  var secondaryTabs = $("secondaryTabs");
+  var secondaryCaption = $("secondaryCaption");
+  var resultBar = $("resultBar");
+  var resultSummary = $("resultSummary");
+  var results = $("results");
+  var emptyState = $("emptyState");
+  var loadingState = $("loadingState");
+  var loadingText = $("loadingText");
+  var dataError = $("dataError");
+  var errorTitle = $("errorTitle");
+  var errorText = $("errorText");
+  var serverHelp = $("serverHelp");
+  var searchInput = $("searchInput");
+  var clearSearch = $("clearSearch");
+  var expandAll = $("expandAll");
+  var collapseAll = $("collapseAll");
+  var jsonFileInput = $("jsonFileInput");
+
+  /* ==================================================================
+     TIỆN ÍCH
+     ================================================================== */
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function norm(value) {
+    return String(value == null ? "" : value)
+      .toLocaleLowerCase("vi")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function searchNorm(value) {
+    return norm(value).replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function hasTerm(text, term) { return (" " + text + " ").indexOf(" " + term) !== -1; }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function splitIso(iso) {
+    var p = String(iso).split("-").map(Number);
+    return { y: p[0], m: p[1], d: p[2] };
+  }
+  function shortDate(iso) {
+    var t = splitIso(iso);
+    return pad2(t.d) + "." + pad2(t.m) + "." + t.y;
+  }
+  function fullDate(iso) {
+    var t = splitIso(iso);
+    var day = new Date(Date.UTC(t.y, t.m - 1, t.d)).getUTCDay();
+    return WEEKDAYS[day] + ", " + pad2(t.d) + "/" + pad2(t.m) + "/" + t.y;
+  }
+  function pluralCount(n, unit) { return "<strong>" + n + "</strong> " + unit; }
+  function appError(code, message, extra) {
+    var e = new Error(message);
+    e.code = code;
+    if (extra) Object.keys(extra).forEach(function (k) { e[k] = extra[k]; });
+    return e;
+  }
+
+  /* Màu sắc lấy hoàn toàn từ cau_hinh_hien_thi trong JSON. */
+  function toneVars(tone) {
+    var cfg = (UI.mua && UI.mua[tone]) || (UI.nhom_ngoai_thuong && UI.nhom_ngoai_thuong[tone]);
+    if (!cfg || !cfg.mau) return "";
+    var m = cfg.mau;
+    return "--accent:" + m.chinh + ";--accent-strong:" + m.dam + ";--accent-soft:" + m.nhat + ";--accent-line:" + m.vien;
+  }
+  function toneAttr(tone) {
+    var style = toneVars(tone);
+    return 'data-tone="' + esc(tone) + '"' + (style ? ' style="' + esc(style) + '"' : "");
+  }
+
+  /* ==================================================================
+     KIỂM TRA CẤU TRÚC TỐI THIỂU KHI TẢI
+     (JSON Schema đầy đủ nằm trong danh_muc_bai_hat_phung_vu.schema.json)
+     ================================================================== */
+  function isNonEmptyString(v) { return typeof v === "string" && v.trim().length > 0; }
+
+  function validateDataset(d) {
+    var errors = [];
+    function add(msg) { errors.push(msg); }
+    if (!d || typeof d !== "object" || Array.isArray(d)) return ["Tệp không chứa một đối tượng JSON hợp lệ."];
+    if (d.phien_ban_dinh_dang !== "2.0.0") add("phien_ban_dinh_dang phải là \"2.0.0\" (định dạng chuẩn 2.0.0).");
+    if (!d.thong_tin || typeof d.thong_tin !== "object") add("Thiếu đối tượng thông tin (thong_tin).");
+    var cfg = d.cau_hinh_hien_thi;
+    if (!cfg || typeof cfg !== "object") {
+      add("Thiếu cấu hình hiển thị (cau_hinh_hien_thi).");
+      return errors;
+    }
+    ["A", "B", "C"].forEach(function (cy) {
+      if (!cfg.nam_phung_vu || !cfg.nam_phung_vu[cy]) add("Thiếu cấu hình hiển thị cho Năm " + cy + ".");
+    });
+    SEASON_CODES.forEach(function (sc) {
+      var c = cfg.mua && cfg.mua[sc];
+      if (!c) { add("Thiếu cấu hình hiển thị cho mùa " + sc + "."); return; }
+      if (!isNonEmptyString(c.ten)) add("Mùa " + sc + " thiếu tên hiển thị.");
+      if (!c.mau || !HEX_COLOR.test(c.mau.chinh || "") || !HEX_COLOR.test(c.mau.dam || "") || !HEX_COLOR.test(c.mau.nhat || "") || !HEX_COLOR.test(c.mau.vien || "")) add("Màu của mùa " + sc + " phải gồm chinh, dam, nhat, vien theo dạng #RRGGBB.");
+    });
+    if (!cfg.phan || typeof cfg.phan !== "object") add("Thiếu từ điển nhãn các phần lễ (cau_hinh_hien_thi.phan).");
+
+    var seenIds = Object.create(null);
+    var seenCanonical = Object.create(null);
+
+    function checkOccurrence(o, path) {
+      if (!o || typeof o !== "object" || Array.isArray(o)) { add(path + ": lần cử hành không hợp lệ."); return; }
+      if (!isNonEmptyString(o.id)) add(path + ": thiếu id của lần cử hành.");
+      else if (seenIds[o.id]) add(path + ": id \"" + o.id + "\" bị trùng.");
+      else seenIds[o.id] = true;
+      if (o.ngay !== null && !(typeof o.ngay === "string" && ISO_DATE.test(o.ngay))) add(path + ": ngay phải là YYYY-MM-DD hoặc null.");
+      if (o.loai_nguon !== "file_le_rieng" && o.loai_nguon !== "lich_tong_hop") add(path + ": loai_nguon phải là file_le_rieng hoặc lich_tong_hop.");
+      ["nguon", "vi_tri_nguon", "ten_le_nguon"].forEach(function (k) {
+        if (!isNonEmptyString(o[k])) add(path + ": thiếu " + k + ".");
+      });
+      if (!o.cac_phan || typeof o.cac_phan !== "object" || Array.isArray(o.cac_phan)) add(path + ": cac_phan phải là một đối tượng.");
+      else {
+        var keys = Object.keys(o.cac_phan);
+        if (!keys.length) add(path + ": cac_phan cần ít nhất một phần lễ.");
+        keys.forEach(function (k) {
+          var arr = o.cac_phan[k];
+          if (!Array.isArray(arr) || arr.some(function (s) { return typeof s !== "string" || !s.trim(); })) add(path + ": cac_phan." + k + " phải là mảng chuỗi bài hát.");
+        });
+      }
+      ["ghi_chu", "canh_bao_nguon"].forEach(function (k) {
+        if (o[k] !== undefined && (!Array.isArray(o[k]) || o[k].some(function (s) { return typeof s !== "string"; }))) add(path + ": " + k + " phải là mảng chuỗi.");
+      });
+      if (o.ghi_chu_phan !== undefined) {
+        if (!o.ghi_chu_phan || typeof o.ghi_chu_phan !== "object" || Array.isArray(o.ghi_chu_phan)) add(path + ": ghi_chu_phan phải là đối tượng.");
+        else Object.keys(o.ghi_chu_phan).forEach(function (k) {
+          if (!Array.isArray(o.ghi_chu_phan[k]) || o.ghi_chu_phan[k].some(function (s) { return typeof s !== "string"; })) add(path + ": ghi_chu_phan." + k + " phải là mảng chuỗi.");
+        });
+      }
+    }
+
+    ["A", "B", "C"].forEach(function (cy) {
+      var cycle = d.nam_phung_vu && d.nam_phung_vu[cy];
+      if (!cycle || typeof cycle !== "object") { add("Thiếu dữ liệu Năm " + cy + "."); return; }
+      SEASON_CODES.forEach(function (sc) {
+        var season = cycle[sc];
+        if (!season || !Array.isArray(season.cac_le)) { add("Thiếu mảng cac_le cho " + cy + "/" + sc + "."); return; }
+        season.cac_le.forEach(function (c, i) {
+          var label = cy + "/" + sc + "[" + i + "]";
+          if (!c || typeof c !== "object") { add(label + ": mục lễ không hợp lệ."); return; }
+          if (!isNonEmptyString(c.ma_le) || !isNonEmptyString(c.ten_le)) { add(label + ": cần có ma_le và ten_le."); return; }
+          var path = cy + "/" + sc + "/" + c.ma_le;
+          if (seenCanonical[path]) add(path + ": ma_le bị trùng trong mùa.");
+          seenCanonical[path] = true;
+          if (!Array.isArray(c.cac_lan) || !c.cac_lan.length) add(path + ": cac_lan phải có ít nhất một lần cử hành.");
+          else c.cac_lan.forEach(function (o, j) { checkOccurrence(o, path + "/cac_lan[" + j + "]"); });
+        });
+      });
+    });
+
+    if (!d.le_ngoai_thuong || typeof d.le_ngoai_thuong !== "object" || Array.isArray(d.le_ngoai_thuong)) add("Thiếu đối tượng le_ngoai_thuong.");
+    else Object.keys(d.le_ngoai_thuong).forEach(function (group) {
+      var grp = d.le_ngoai_thuong[group];
+      if (!cfg.nhom_ngoai_thuong || !cfg.nhom_ngoai_thuong[group]) add("Nhóm ngoại thường \"" + group + "\" chưa có cấu hình hiển thị (cau_hinh_hien_thi.nhom_ngoai_thuong).");
+      else {
+        var gc = cfg.nhom_ngoai_thuong[group];
+        if (!gc.mau || !HEX_COLOR.test(gc.mau.chinh || "") || !HEX_COLOR.test(gc.mau.dam || "") || !HEX_COLOR.test(gc.mau.nhat || "") || !HEX_COLOR.test(gc.mau.vien || "")) add("Màu nhóm \"" + group + "\" phải gồm chinh, dam, nhat, vien theo dạng #RRGGBB.");
+      }
+      if (!grp || typeof grp !== "object" || !Array.isArray(grp.cac_le)) { add("Nhóm ngoại thường \"" + group + "\" thiếu mảng cac_le."); return; }
+      grp.cac_le.forEach(function (c, i) {
+        var label = "le_ngoai_thuong/" + group + "[" + i + "]";
+        if (!c || typeof c !== "object") { add(label + ": mục lễ không hợp lệ."); return; }
+        if (!isNonEmptyString(c.ma_le) || !isNonEmptyString(c.ten_le)) { add(label + ": cần có ma_le và ten_le."); return; }
+        var path = "le_ngoai_thuong/" + group + "/" + c.ma_le;
+        if (seenCanonical[path]) add(path + ": ma_le bị trùng trong nhóm.");
+        seenCanonical[path] = true;
+        if (!Array.isArray(c.cac_lan) || !c.cac_lan.length) add(path + ": cac_lan phải có ít nhất một lần cử hành.");
+        else c.cac_lan.forEach(function (o, j) { checkOccurrence(o, path + "/cac_lan[" + j + "]"); });
+      });
+    });
+    return errors;
+  }
+
+  /* ==================================================================
+     CHUẨN HÓA DỮ LIỆU ĐỂ TÌM KIẾM VÀ PHÂN NHÓM
+     ================================================================== */
+  function occurrenceSearchText(o) {
+    var bits = [o.ngay || "", o.ten_le_nguon || "", o.nguon || "", o.vi_tri_nguon || "", SOURCE_LABELS[o.loai_nguon] || ""];
+    bits = bits.concat(o.canh_bao_nguon || [], o.ghi_chu || []);
+    Object.keys(o.cac_phan || {}).forEach(function (key) {
+      bits.push(PART_LABELS[key] || key, key);
+      (o.cac_phan[key] || []).forEach(function (song) { bits.push(song); });
+    });
+    Object.keys(o.ghi_chu_phan || {}).forEach(function (key) {
+      bits.push(PART_LABELS[key] || key);
+      (o.ghi_chu_phan[key] || []).forEach(function (note) { bits.push(note); });
+    });
+    return searchNorm(bits.join(" "));
+  }
+
+  function prepareCard(card, cycle, season, group, ordinal) {
+    var c = Object.assign({}, card);
+    c._cycle = cycle;
+    c._season = season || null;
+    c._group = group || null;
+    c._ordinal = ordinal;
+    c._uid = ALL_CARDS.length;
+    if (cycle === "NGOAI") {
+      c._tone = group;
+      c._context = "Lễ ngoại thường · " + DATA.le_ngoai_thuong[group].ten_nhom;
+    } else {
+      c._tone = season;
+      c._context = CYCLE_INFO[cycle].ten + " · " + SEASON_BY_CODE[season].name;
+    }
+    c._occ = (card.cac_lan || []).map(function (o) {
+      var copy = Object.assign({}, o);
+      copy._search = occurrenceSearchText(o);
+      return copy;
+    });
+    var bits = [card.ten_le, card.ma_le, card.so_thu_tu == null ? "" : "so thu tu " + card.so_thu_tu + " " + card.so_thu_tu,
+                card.loai_le || "", c._context, c._cycle, c._season || "", c._group || "", c._tone];
+    c._occ.forEach(function (o) { bits.push(o._search, o.nguon); });
+    c._search = searchNorm(bits.join(" "));
+    ALL_CARDS.push(c);
+    return c;
+  }
+
+  function buildIndexes() {
+    ALL_CARDS = [];
+    CARDS_BY_CYCLE = { A: [], B: [], C: [] };
+    CARDS_EXTRA_BY_GROUP = {};
+    CARDS_EXTRA = [];
+    ["A", "B", "C"].forEach(function (cy) {
+      SEASONS.forEach(function (season) {
+        var arr = (DATA.nam_phung_vu[cy] && DATA.nam_phung_vu[cy][season.code]) ? (DATA.nam_phung_vu[cy][season.code].cac_le || []) : [];
+        arr.forEach(function (card, i) { CARDS_BY_CYCLE[cy].push(prepareCard(card, cy, season.code, null, i + 1)); });
+      });
+    });
+    EXTRA_GROUP_ORDER.forEach(function (group) {
+      var arr = (DATA.le_ngoai_thuong[group] && DATA.le_ngoai_thuong[group].cac_le) || [];
+      CARDS_EXTRA_BY_GROUP[group] = arr.map(function (card, i) { return prepareCard(card, "NGOAI", null, group, i + 1); });
+      CARDS_EXTRA = CARDS_EXTRA.concat(CARDS_EXTRA_BY_GROUP[group]);
+    });
+  }
+
+  /* ==================================================================
+     BỘ LỌC CẤP 1: Năm A / B / C / Lễ ngoại thường (+ Tất cả)
+     ================================================================== */
+  function primaryDefs() {
+    return [
+      { scope: "all", label: "Tất cả", abbr: null, count: ALL_CARDS.length },
+      { scope: "A", label: CYCLE_INFO.A.ten, abbr: "A", count: CARDS_BY_CYCLE.A.length },
+      { scope: "B", label: CYCLE_INFO.B.ten, abbr: "B", count: CARDS_BY_CYCLE.B.length },
+      { scope: "C", label: CYCLE_INFO.C.ten, abbr: "C", count: CARDS_BY_CYCLE.C.length },
+      { scope: "ngoai", label: "Lễ ngoại thường", abbr: "✦", count: CARDS_EXTRA.length }
+    ];
+  }
+
+  function renderPrimary() {
+    primaryTabs.innerHTML = primaryDefs().map(function (def) {
+      var active = state.scope === def.scope;
+      return '<button class="scope-tab' + (active ? " is-active" : "") + '" type="button" data-scope="' + def.scope + '" aria-pressed="' + active + '">' +
+        (def.abbr ? '<span class="scope-abbr" aria-hidden="true">' + def.abbr + "</span>" : "") +
+        '<span class="scope-label">' + esc(def.label) + '</span><span class="scope-count">' + def.count + "</span></button>";
+    }).join("");
+  }
+
+  function renderSecondary() {
+    if (state.scope === "all") {
+      secondaryRow.hidden = true;
+      secondaryTabs.innerHTML = "";
+      return;
+    }
+    secondaryRow.hidden = false;
+    var options = [];
+    if (state.scope === "ngoai") {
+      secondaryCaption.textContent = "Nhóm lễ";
+      options.push({ value: "all", label: "Tất cả", count: CARDS_EXTRA.length, dot: "all", tone: null });
+      EXTRA_GROUP_ORDER.forEach(function (group) {
+        options.push({
+          value: group, label: DATA.le_ngoai_thuong[group].ten_nhom.replace(/^Lễ Bổn mạng /, "Bổn mạng "),
+          count: CARDS_EXTRA_BY_GROUP[group].length, dot: "", tone: group
+        });
+      });
+    } else {
+      secondaryCaption.textContent = "Mùa trong năm";
+      options.push({ value: "all", label: "Tất cả các mùa", count: CARDS_BY_CYCLE[state.scope].length, dot: "all", tone: null });
+      SEASONS.forEach(function (season) {
+        options.push({
+          value: season.code, label: season.name, count: CARDS_BY_CYCLE[state.scope].filter(function (c) { return c._season === season.code; }).length,
+          dot: "", tone: season.code
+        });
+      });
+    }
+    var activeValue = state.scope === "ngoai" ? state.group : state.season;
+    secondaryTabs.innerHTML = options.map(function (opt) {
+      var active = activeValue === opt.value;
+      return '<button class="filter-chip' + (active ? " is-active" : "") + '" type="button" data-value="' + opt.value + '"' +
+        (opt.tone ? " " + toneAttr(opt.tone) : "") + ' aria-pressed="' + active + '">' +
+        '<span class="chip-dot' + (opt.dot === "all" ? " chip-all" : "") + '" aria-hidden="true"></span>' +
+        "<span>" + esc(opt.label) + '</span><span class="chip-count">' + opt.count + "</span></button>";
+    }).join("");
+  }
+
+  primaryTabs.addEventListener("click", function (event) {
+    if (!DATA) return;
+    var btn = event.target.closest("button[data-scope]");
+    if (!btn || btn.dataset.scope === state.scope) return;
+    state.scope = btn.dataset.scope;
+    state.season = "all";
+    state.group = "all";
+    renderPrimary();
+    renderSecondary();
+    renderResults();
+    var again = primaryTabs.querySelector('button[data-scope="' + state.scope + '"]');
+    if (again) again.focus({ preventScroll: true });
+  });
+
+  secondaryTabs.addEventListener("click", function (event) {
+    if (!DATA) return;
+    var btn = event.target.closest("button[data-value]");
+    if (!btn) return;
+    var value = btn.dataset.value;
+    if (state.scope === "ngoai") state.group = value; else state.season = value;
+    renderSecondary();
+    renderResults();
+    var again = secondaryTabs.querySelector('button[data-value="' + value + '"]');
+    if (again) again.focus({ preventScroll: true });
+  });
+
+  /* ==================================================================
+     TÌM KIẾM VÀ KẾT QUẢ
+     ================================================================== */
+  function queryTerms() { return searchNorm(state.query).split(" ").filter(Boolean); }
+  function scopeCards() {
+    if (state.scope === "ngoai") {
+      if (state.group === "all") return CARDS_EXTRA;
+      return CARDS_EXTRA_BY_GROUP[state.group] || [];
+    }
+    if (state.scope === "A" || state.scope === "B" || state.scope === "C") {
+      return CARDS_BY_CYCLE[state.scope].filter(function (c) { return state.season === "all" || c._season === state.season; });
+    }
+    return ALL_CARDS;
+  }
+  function scopedTotal() { return scopeCards().length; }
+  function scopeLabel() {
+    if (state.scope === "all") return "Toàn bộ danh mục";
+    if (state.scope === "ngoai") {
+      if (state.group === "all") return "Lễ ngoại thường";
+      return "Lễ ngoại thường · " + DATA.le_ngoai_thuong[state.group].ten_nhom;
+    }
+    return CYCLE_INFO[state.scope].ten + (state.season === "all" ? " · tất cả các mùa" : " · " + SEASON_BY_CODE[state.season].name);
+  }
+
+  function renderScopeBanner(kind, letter, kicker, title, desc, cards) {
+    var occCount = cards.reduce(function (sum, c) { return sum + c.cac_lan.length; }, 0);
+    return '<section class="scope-banner" data-kind="' + kind + '" aria-label="' + esc(title) + '">' +
+      '<div class="scope-letter" aria-hidden="true">' + esc(letter) + "</div>" +
+      '<div class="scope-copy"><span class="scope-kicker">' + esc(kicker) + "</span><h2>" + esc(title) + "</h2><p>" + esc(desc) + "</p></div>" +
+      '<div class="scope-facts" aria-label="Số liệu trong phạm vi đang xem">' +
+      '<div class="scope-fact"><strong>' + cards.length + '</strong><span>mục lễ</span></div>' +
+      '<div class="scope-fact"><strong>' + occCount + '</strong><span>lần cử hành</span></div></div></section>';
+  }
+
+  function groupHTML(tone, code, title, desc, cards, terms, autoOpen) {
+    return '<section class="result-group" ' + toneAttr(tone) + ' aria-label="' + esc(title) + '">' +
+      '<header class="group-head"><div class="group-heading"><span class="group-code">' + esc(code) + '</span><h2 class="group-title">' + esc(title) + "</h2></div>" +
+      '<p class="group-desc">' + esc(desc) + '</p><span class="group-count">' + cards.length + " lễ</span></header>" +
+      '<div class="card-list">' + cards.map(function (c) { return cardHTML(c, terms, autoOpen); }).join("") + "</div></section>";
+  }
+
+  function pickDefaultOccurrence(card, terms) {
+    var n = card._occ.length;
+    if (terms.length) {
+      for (var j = n - 1; j >= 0; j--) {
+        if (terms.every(function (t) { return hasTerm(card._occ[j]._search, t); })) return j;
+      }
+    }
+    for (var i = n - 1; i >= 0; i--) { if (card._occ[i].ngay) return i; }
+    return n - 1;
+  }
+
+  function cardHTML(card, terms, autoOpen) {
+    var activeIdx = pickDefaultOccurrence(card, terms);
+    var years = [];
+    card._occ.forEach(function (o) { if (o.ngay) { var y = o.ngay.slice(0, 4); if (years.indexOf(y) === -1) years.push(y); } });
+    years.sort();
+    var meta = '<span class="meta-chip occ-count">' + card.cac_lan.length + ' lần cử hành</span>' +
+      '<span class="meta-chip">' + (years.length ? esc(years.join(" · ")) : "Bản mẫu") + "</span>";
+    if (card.cac_lan.some(function (o) { return o.canh_bao_nguon && o.canh_bao_nguon.length; })) meta += '<span class="meta-chip warn">Có lưu ý nguồn</span>';
+    var tabs = "";
+    if (card.cac_lan.length > 1) {
+      var dateCounts = {}, seenDates = {};
+      card.cac_lan.forEach(function (o) { if (o.ngay) dateCounts[o.ngay] = (dateCounts[o.ngay] || 0) + 1; });
+      tabs = '<div class="occ-picker-label">Các lần cử hành</div><div class="occ-tabs" role="tablist" aria-label="Chọn lần cử hành của ' + esc(card.ten_le) + '">' +
+        card.cac_lan.map(function (o, i) {
+          var label = o.ngay ? shortDate(o.ngay) : "Mẫu " + pad2(i + 1);
+          var sameDay = "";
+          if (o.ngay && dateCounts[o.ngay] > 1) {
+            seenDates[o.ngay] = (seenDates[o.ngay] || 0) + 1;
+            sameDay = '<span class="occ-source-mark" title="Bản ' + seenDates[o.ngay] + " trong " + dateCounts[o.ngay] + ' bản cùng ngày">' + seenDates[o.ngay] + "/" + dateCounts[o.ngay] + "</span>";
+          }
+          var mark = o.loai_nguon === "lich_tong_hop" ? '<span class="occ-source-mark" title="Trích từ lịch tổng hợp">LTH</span>' : "";
+          return '<button class="occ-tab' + (i === activeIdx ? " is-active" : "") + '" type="button" role="tab" id="occ-tab-' + card._uid + "-" + i + '" aria-selected="' + (i === activeIdx) + '" aria-controls="occ-panel-' + card._uid + "-" + i + '" tabindex="' + (i === activeIdx ? "0" : "-1") + '" data-occ="' + i + '" title="' + esc((o.ngay ? fullDate(o.ngay) : "Bản mẫu chưa ghi ngày") + " · " + o.nguon) + '">' + esc(label) + sameDay + mark + "</button>";
+        }).join("") + "</div>";
+    }
+    var panels = card._occ.map(function (o, i) { return occurrenceHTML(card, o, i, i === activeIdx); }).join("");
+    return '<details class="liturgy-card" data-card="' + card._uid + '" data-tone="' + esc(card._tone) + '"' + (autoOpen ? " open" : "") + ">" +
+      '<summary class="card-summary"><span class="card-ordinal" title="Thứ tự trong mục: ' + card._ordinal + '">' + pad2(card._ordinal) + "</span>" +
+      '<span class="card-copy"><span class="card-kicker">' + esc(card._context) + '</span><span class="card-title">' + esc(card.ten_le) + '</span><span class="card-meta">' + meta + "</span></span>" +
+      '<span class="card-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>' +
+      '<div class="card-body">' + tabs + panels + "</div></details>";
+  }
+
+  function occurrenceHTML(card, o, idx, active) {
+    var isMulti = card.cac_lan.length > 1;
+    var dateTitle = o.ngay ? fullDate(o.ngay) : "Bản mẫu chưa ghi ngày";
+    var sourceLabel = SOURCE_LABELS[o.loai_nguon] || o.loai_nguon || "Nguồn";
+    var sourceTitle = (o.ten_le_nguon && norm(o.ten_le_nguon) !== norm(card.ten_le)) ? '<p class="source-title"><span>Tiêu đề trong nguồn</span>' + esc(o.ten_le_nguon) + "</p>" : "";
+    var warnings = (o.canh_bao_nguon || []).length ? '<aside class="notice notice-warning" aria-label="Lưu ý nguồn"><span class="notice-icon" aria-hidden="true">!</span><div><span class="notice-title">Lưu ý nguồn</span><ul>' + o.canh_bao_nguon.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div></aside>" : "";
+    var notes = (o.ghi_chu || []).length ? '<aside class="notice notice-info" aria-label="Ghi chú cử hành"><span class="notice-icon" aria-hidden="true">i</span><div><span class="notice-title">Ghi chú cử hành</span><ul>' + o.ghi_chu.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div></aside>" : "";
+    var parts = Object.keys(o.cac_phan || {}).map(function (key) { return partHTML(o, key); }).join("");
+    var panelRole = isMulti
+      ? ' role="tabpanel" aria-labelledby="occ-tab-' + card._uid + "-" + idx + '"'
+      : ' role="region" aria-label="Nội dung lần cử hành"';
+    return '<div class="occ-panel" id="occ-panel-' + card._uid + "-" + idx + '"' + panelRole + (active ? "" : " hidden") + ">" +
+      '<div class="occ-header"><div class="occ-header-top"><div><span class="occ-date-kicker">' + (isMulti ? "Lần cử hành đang xem" : "Lần cử hành") + '</span><h3 class="occ-date">' + esc(dateTitle) + "</h3></div>" +
+      '<div class="occ-badges"><span class="badge badge-source">' + esc(sourceLabel) + "</span>" + (o.loai_nguon === "file_le_rieng" ? '<span class="badge badge-hybrid">Bản gốc</span>' : '<span class="badge badge-hybrid">Bản bổ sung</span>') + "</div></div>" +
+      sourceTitle + '<div class="occ-provenance"><span><span class="prov-label">Tệp nguồn</span><code>' + esc(o.nguon) + '</code></span><span><span class="prov-label">Vị trí</span><code>' + esc(o.vi_tri_nguon) + "</code></span></div></div>" +
+      warnings + notes + '<div class="parts-grid">' + parts + "</div></div>";
+  }
+
+  function partHTML(o, key) {
+    var arr = o.cac_phan[key] || [];
+    var conf = (UI.phan && UI.phan[key]) || {};
+    var label = conf.ten || PART_LABELS[key] || key;
+    if (!conf.ten) label = PART_LABELS[key] || key;
+    var extra = !STANDARD_PARTS[key];
+    var mono = PART_MONO[key] || label.split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
+    var songs = arr.length ? '<ul class="song-list">' + arr.map(function (song) {
+      return "<li" + (/^hoặc\b/i.test(song) ? ' class="is-alternative"' : "") + ">" + esc(song) + "</li>";
+    }).join("") + "</ul>" : '<p class="part-empty">Bản nguồn để trống phần này.</p>';
+    var pnotes = ((o.ghi_chu_phan || {})[key] || []);
+    var notes = pnotes.length ? '<div class="part-notes"><span class="notes-caption">Ký hiệu / ghi chú</span>' + pnotes.map(function (note) { return '<span class="note-tag">' + esc(note) + "</span>"; }).join("") + "</div>" : "";
+    return '<section class="song-part' + (extra ? " is-extra" : "") + '" data-part="' + esc(key) + '"><header class="part-head"><span class="part-badge" aria-hidden="true">' + esc(mono) + '</span><h4 class="part-name">' + esc(label) + "</h4>" + (extra ? '<span class="part-extra">Bổ sung</span>' : "") + "</header>" + songs + notes + "</section>";
+  }
+
+  function extraMeta(group) {
+    var c = (UI.nhom_ngoai_thuong && UI.nhom_ngoai_thuong[group]) || {};
+    return {
+      code: c.ma_hien_thi || "NG",
+      desc: c.mo_ta || "",
+      title: (DATA.le_ngoai_thuong[group] && DATA.le_ngoai_thuong[group].ten_nhom) || group
+    };
+  }
+
+  function renderResults() {
+    var terms = queryTerms();
+    var autoOpen = terms.length > 0 && norm(state.query).length >= 2;
+    var visibleInScope = scopeCards().filter(function (c) { return !terms.length || terms.every(function (t) { return hasTerm(c._search, t); }); });
+    var html = "";
+
+    if (state.scope === "all") {
+      ["A", "B", "C"].forEach(function (cy) {
+        var cyCards = visibleInScope.filter(function (c) { return c._cycle === cy; });
+        if (!cyCards.length) return;
+        html += renderScopeBanner("cycle", cy, "Năm phụng vụ", CYCLE_INFO[cy].ten, CYCLE_INFO[cy].tin_mung + ".", cyCards);
+        SEASONS.forEach(function (season) {
+          var cards = cyCards.filter(function (c) { return c._season === season.code; });
+          if (cards.length) html += groupHTML(season.code, season.code, season.name, season.desc, cards, terms, autoOpen);
+        });
+      });
+      var exCards = visibleInScope.filter(function (c) { return c._cycle === "NGOAI"; });
+      if (exCards.length) {
+        html += renderScopeBanner("extra", "✦", "Ngoài chu kỳ", "Lễ ngoại thường", "Lễ trọng, bí tích và những dịp đặc biệt trong đời sống giáo xứ.", exCards);
+        EXTRA_GROUP_ORDER.forEach(function (group) {
+          var cards = exCards.filter(function (c) { return c._group === group; });
+          if (cards.length) { var gm = extraMeta(group); html += groupHTML(group, gm.code, gm.title, gm.desc, cards, terms, autoOpen); }
+        });
+      }
+    } else if (state.scope === "ngoai") {
+      html += renderScopeBanner("extra", "✦", "Ngoài chu kỳ", "Lễ ngoại thường", "Lễ trọng, bí tích và những dịp đặc biệt trong đời sống giáo xứ.", visibleInScope);
+      EXTRA_GROUP_ORDER.forEach(function (group) {
+        if (state.group !== "all" && state.group !== group) return;
+        var cards = visibleInScope.filter(function (c) { return c._group === group; });
+        if (cards.length) { var gm = extraMeta(group); html += groupHTML(group, gm.code, gm.title, gm.desc, cards, terms, autoOpen); }
+      });
+    } else {
+      var info = CYCLE_INFO[state.scope];
+      html += renderScopeBanner("cycle", state.scope, "Năm phụng vụ", info.ten, info.tin_mung + ".", visibleInScope);
+      SEASONS.forEach(function (season) {
+        if (state.season !== "all" && state.season !== season.code) return;
+        var cards = visibleInScope.filter(function (c) { return c._season === season.code; });
+        if (cards.length) html += groupHTML(season.code, season.code, season.name, season.desc, cards, terms, autoOpen);
+      });
+    }
+
+    results.innerHTML = html;
+    emptyState.hidden = visibleInScope.length !== 0;
+    expandAll.disabled = visibleInScope.length === 0;
+    collapseAll.disabled = visibleInScope.length === 0;
+    updateSummary(visibleInScope, terms);
+  }
+
+  function updateSummary(cards, terms) {
+    var occCount = cards.reduce(function (sum, c) { return sum + c.cac_lan.length; }, 0);
+    var html = "<span>" + pluralCount(cards.length, "mục lễ") + '</span><span class="summary-sep" aria-hidden="true"></span>' +
+      "<span>" + pluralCount(occCount, "lần cử hành") + "</span>" +
+      '<span class="summary-scope">· ' + esc(scopeLabel()) + "</span>";
+    if (terms.length) html += '<span class="summary-sep" aria-hidden="true"></span><span>cho từ khóa <strong>“' + esc(state.query.trim()) + "”</strong></span>";
+    if (state.query.trim()) {
+      var total = scopedTotal();
+      if (total !== cards.length) html += '<span class="summary-scope">/ ' + total + " mục trong phạm vi</span>";
+    }
+    resultSummary.innerHTML = html;
+  }
+
+  /* ==================================================================
+     SỰ KIỆN: TÌM KIẾM, XÓA, MỞ/THU GỌN
+     ================================================================== */
+  var searchTimer = 0;
+  searchInput.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    clearSearch.hidden = searchInput.value.length === 0;
+    searchTimer = setTimeout(function () {
+      state.query = searchInput.value;
+      if (DATA) renderResults();
+    }, 90);
+  });
+  clearSearch.addEventListener("click", function () {
+    searchInput.value = "";
+    state.query = "";
+    clearSearch.hidden = true;
+    if (DATA) renderResults();
+    searchInput.focus();
+  });
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && searchInput.value) {
+      event.preventDefault();
+      clearSearch.click();
+    }
+  });
+  $("emptyReset").addEventListener("click", function () {
+    searchInput.value = "";
+    state.query = "";
+    clearSearch.hidden = true;
+    if (DATA) renderResults();
+    searchInput.focus();
+  });
+  expandAll.addEventListener("click", function () {
+    Array.prototype.forEach.call(results.querySelectorAll("details.liturgy-card"), function (d) { d.open = true; });
+  });
+  collapseAll.addEventListener("click", function () {
+    Array.prototype.forEach.call(results.querySelectorAll("details.liturgy-card"), function (d) { d.open = false; });
+  });
+
+  results.addEventListener("click", function (event) {
+    var tab = event.target.closest(".occ-tab");
+    if (!tab) return;
+    var card = tab.closest("details.liturgy-card");
+    if (!card) return;
+    var idx = Number(tab.dataset.occ);
+    Array.prototype.forEach.call(card.querySelectorAll(".occ-tab"), function (b) {
+      var on = Number(b.dataset.occ) === idx;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    Array.prototype.forEach.call(card.querySelectorAll(".occ-panel"), function (p) { p.hidden = p.id !== "occ-panel-" + card.dataset.card + "-" + idx; });
+  });
+  results.addEventListener("keydown", function (event) {
+    var tab = event.target.closest ? event.target.closest(".occ-tab") : null;
+    if (!tab) return;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    var list = tab.closest(".occ-tabs");
+    var tabs = Array.prototype.slice.call(list.querySelectorAll(".occ-tab"));
+    var at = tabs.indexOf(tab);
+    var next = at;
+    if (event.key === "ArrowRight") next = (at + 1) % tabs.length;
+    if (event.key === "ArrowLeft") next = (at - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = tabs.length - 1;
+    event.preventDefault();
+    tabs[next].click();
+    tabs[next].focus();
+  });
+
+  /* ==================================================================
+     KHỞI TẠO TỪ JSON, TRẠNG THÁI TẢI VÀ XỬ LÝ LỖI
+     ================================================================== */
+  function setLoading(message) {
+    filterShell.hidden = true;
+    resultBar.hidden = true;
+    results.hidden = true;
+    emptyState.hidden = true;
+    dataError.hidden = true;
+    loadingState.hidden = false;
+    loadingText.textContent = message || "Đang tải danh mục…";
+    document.documentElement.dataset.loaded = "false";
+  }
+
+  function showLoadError(error) {
+    filterShell.hidden = true;
+    resultBar.hidden = true;
+    results.hidden = true;
+    emptyState.hidden = true;
+    loadingState.hidden = true;
+    dataError.hidden = false;
+    serverHelp.hidden = true;
+    errorTitle.textContent = "Không thể hiển thị danh mục";
+    errorText.textContent = "";
+    if (error && error.code === "validation") {
+      errorTitle.textContent = "JSON chưa đúng định dạng chuẩn";
+      errorText.textContent = error.message;
+    } else if (error && error.code === "parse") {
+      errorTitle.textContent = "Tệp JSON không hợp lệ";
+      errorText.textContent = error.message;
+    } else if (error && error.code === "http") {
+      errorTitle.textContent = "Không tìm thấy tệp dữ liệu";
+      errorText.textContent = "Máy chủ trả về mã " + error.status + " khi đọc " + currentSourceName + ". Hãy kiểm tra tệp JSON nằm cùng thư mục với HTML và đúng tên tệp.";
+    } else if (location.protocol === "file:") {
+      errorTitle.textContent = "Cần mở qua máy chủ cục bộ";
+      errorText.textContent = "Trình duyệt không cho phép trang mở trực tiếp bằng file:// tự đọc tệp JSON bên cạnh. Bạn có thể chọn tệp JSON bên dưới để hiển thị ngay, hoặc dùng máy chủ cục bộ để trang luôn tự tải lại dữ liệu mới.";
+      serverHelp.hidden = false;
+    } else {
+      errorText.textContent = "Không thể tải " + currentSourceName + ". " + (error && error.message ? error.message : "Vui lòng kiểm tra kết nối tới máy chủ cục bộ.");
+    }
+    document.documentElement.dataset.loaded = "false";
+  }
+
+  function initialize(data) {
+    var errors = validateDataset(data);
+    if (errors.length) {
+      var more = errors.length > 12 ? "\n… và " + (errors.length - 12) + " lỗi khác." : "";
+      throw appError("validation", errors.slice(0, 12).join("\n") + more);
+    }
+    DATA = data;
+    META = data.thong_tin || {};
+    UI = data.cau_hinh_hien_thi;
+    CYCLE_INFO = UI.nam_phung_vu;
+    SEASONS = Object.keys(UI.mua).map(function (code) {
+      var s = UI.mua[code];
+      return { code: code, name: s.ten, desc: s.mo_ta };
+    });
+    SEASON_BY_CODE = {};
+    SEASONS.forEach(function (s) { SEASON_BY_CODE[s.code] = s; });
+    EXTRA_GROUP_ORDER = Object.keys(data.le_ngoai_thuong);
+    PART_LABELS = {};
+    STANDARD_PARTS = {};
+    PART_MONO = {};
+    Object.keys(UI.phan || {}).forEach(function (key) {
+      var p = UI.phan[key];
+      PART_LABELS[key] = p.ten;
+      PART_MONO[key] = p.viet_tat;
+      if (p.la_phan_chuan) STANDARD_PARTS[key] = true;
+    });
+    buildIndexes();
+
+    var totalOccurrences = ALL_CARDS.reduce(function (sum, c) { return sum + c.cac_lan.length; }, 0);
+    $("statCanonical").textContent = ALL_CARDS.length;
+    $("statOccurrences").textContent = totalOccurrences;
+    $("statGroups").textContent = SEASONS.length + EXTRA_GROUP_ORDER.length;
+    $("footerVersion").textContent = "Phiên bản dữ liệu " + (META.phien_ban || "—");
+    $("footerUpdated").textContent = "Cập nhật " + (META.ngay_cap_nhat || META.ngay_bien_soan || "—");
+    $("footerSource").textContent = "Nguồn động: " + currentSourceName + " · " + ALL_CARDS.length + " mục lễ · " + totalOccurrences + " lần cử hành";
+
+    state.query = searchInput.value || "";
+    clearSearch.hidden = state.query.length === 0;
+    loadingState.hidden = true;
+    dataError.hidden = true;
+    filterShell.hidden = false;
+    resultBar.hidden = false;
+    results.hidden = false;
+    renderPrimary();
+    renderSecondary();
+    renderResults();
+    document.documentElement.dataset.loaded = "true";
+  }
+
+  async function fetchDataset(url) {
+    var requestUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "_ts=" + Date.now();
+    var response;
+    try {
+      response = await fetch(requestUrl, { cache: "no-store" });
+    } catch (networkError) {
+      throw appError("network", "Không kết nối được tới nguồn dữ liệu.");
+    }
+    if (!response.ok) throw appError("http", "Máy chủ trả về mã " + response.status + ".", { status: response.status });
+    var text = await response.text();
+    var data;
+    try { data = JSON.parse(text); }
+    catch (parseError) { throw appError("parse", "Không đọc được JSON: " + parseError.message); }
+    initialize(data);
+  }
+
+  async function boot() {
+    try {
+      var configured = document.documentElement.dataset.jsonSource || DEFAULT_SOURCE;
+      currentUrl = new URL(configured, document.baseURI).href;
+      try { currentSourceName = decodeURIComponent(new URL(currentUrl).pathname.split("/").pop()) || configured; }
+      catch (nameError) { currentSourceName = configured; }
+      setLoading("Đang tải danh mục từ " + currentSourceName + "…");
+      await fetchDataset(currentUrl);
+    } catch (error) {
+      showLoadError(error);
+    }
+  }
+
+  async function loadFromFile(file) {
+    if (!file) return;
+    currentSourceName = file.name;
+    setLoading("Đang đọc tệp " + file.name + "…");
+    try {
+      var text = await file.text();
+      var data;
+      try { data = JSON.parse(text); }
+      catch (parseError) { throw appError("parse", "Không đọc được JSON: " + parseError.message); }
+      initialize(data);
+    } catch (error) {
+      if (!error.code) error = appError("file", "Không đọc được tệp: " + error.message);
+      showLoadError(error);
+    } finally {
+      jsonFileInput.value = "";
+    }
+  }
+
+  jsonFileInput.addEventListener("change", function () {
+    if (jsonFileInput.files && jsonFileInput.files[0]) loadFromFile(jsonFileInput.files[0]);
+  });
+  $("retryLoad").addEventListener("click", boot);
+
+  boot();
+})();
+</script>
+</body>
+</html>
